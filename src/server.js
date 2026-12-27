@@ -108,8 +108,20 @@ async function handleImgProxy(req, res, targetUrl) {
   }
   try {
     const mirror = await scraper.resolveActiveMirror();
-    const r = await fetch(targetUrl, {
-      headers: { 'User-Agent': scraper.UA, Referer: mirror + '/' },
+    // LG NetCast 4.0 (WebKit 537.1) does not support WebP.
+    // RedeCanais proxies TMDB paths (/tmdb/t/p/...) as Cloudflare WebP,
+    // so fetch the original JPEG directly from image.tmdb.org when possible.
+    let fetchUrl = targetUrl;
+    const tmdbMatch = targetUrl.match(/\/tmdb(\/t\/p\/[^?#]+)/i);
+    if (tmdbMatch) {
+      fetchUrl = `https://image.tmdb.org${tmdbMatch[1]}`;
+    }
+    const r = await fetch(fetchUrl, {
+      headers: {
+        'User-Agent': scraper.UA,
+        Accept: 'image/jpeg, image/png, image/gif;q=0.8',
+        Referer: tmdbMatch ? 'https://www.themoviedb.org/' : mirror + '/'
+      },
       signal: AbortSignal.timeout(8000)
     });
     if (!r.ok) {
