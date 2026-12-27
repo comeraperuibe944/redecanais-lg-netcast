@@ -1,8 +1,9 @@
 {
-  "version": 1,
-  "startUrl": "https://www.redecanais.ge",
+  "version": 2,
+  "startUrl": "https://redecanais.id",
   "upstreamConfigUrl": "https://raw.githubusercontent.com/comeraperuibe944/redecanais-tv/main/ota/config.json",
   "knownMirrors": [
+    "https://redecanais.id",
     "https://www.redecanais.ge",
     "https://www.redecanais.am",
     "https://www.redecanais.bi",

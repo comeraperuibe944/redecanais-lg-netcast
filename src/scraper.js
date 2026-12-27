@@ -76,9 +76,8 @@ async function getConfig() {
       if (res.ok) {
         const up = await res.json();
         if (Array.isArray(up.knownMirrors) && up.knownMirrors.length > 0) {
-          const merged = Array.from(new Set([...(up.knownMirrors || []), ...(cfg.knownMirrors || [])]));
+          const merged = Array.from(new Set([...(cfg.knownMirrors || []), ...(up.knownMirrors || [])]));
           cfg.knownMirrors = merged;
-          if (up.startUrl) cfg.startUrl = up.startUrl;
         }
       }
     } catch (_) {
