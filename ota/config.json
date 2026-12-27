@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "startUrl": "https://www.redecanais.ge",
+  "upstreamConfigUrl": "https://raw.githubusercontent.com/comeraperuibe944/redecanais-tv/main/ota/config.json",
+  "knownMirrors": [
+    "https://www.redecanais.ge",
+    "https://www.redecanais.am",
+    "https://www.redecanais.bi",
+    "https://www.redecanais.to",
+    "https://www.redecanais.la",
+    "https://www.redecanais.gs",
+    "https://www.redecanais.ps",
+    "https://www.redecanais.ee",
+    "https://www.redecanais.cz",
+    "https://www.redecanais.vg",
+    "https://www.redecanais.bz",
+    "https://www.redecanais.fi"
+  ],
+  "categories": [
+    { "id": "home", "label": "Destaques", "icon": "home", "path": "/" },
+    { "id": "filmes", "label": "Filmes", "icon": "movie", "path": "/browse-filmes-videos-1-date.html" },
+    { "id": "series", "label": "Series", "icon": "tv", "path": "/browse-series-videos-1-date.html" },
+    { "id": "animes", "label": "Animes", "icon": "star", "path": "/browse-animes-videos-1-date.html" },
+    { "id": "netflix", "label": "Netflix", "icon": "local-movies", "path": "/browse-netflix-videos-1-date.html" },
+    { "id": "prime", "label": "Prime Video", "icon": "theaters", "path": "/browse-amazon-prime-video-videos-1-date.html" },
+    { "id": "tv", "label": "TV ao Vivo", "icon": "live-tv", "path": "/canais-de-tv" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "redecanais-lg-netcast",
+  "version": "1.0.0",
+  "description": "Ponte HTTP leve + Media Station X + OTA para assistir RedeCanais em Smart TVs LG NetCast (ex: 47LA7400)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "ota": "node src/ota.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
