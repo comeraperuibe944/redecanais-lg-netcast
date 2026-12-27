@@ -334,19 +334,24 @@ async function extractMediaOrEpisodes(itemUrl) {
   const titleMatch = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || html.match(/<title>([\s\S]*?)<\/title>/i);
   const title = decodeHtml(titleMatch ? titleMatch[1].replace(/<[^>]+>/g, ' ') : 'Video');
 
-  // Check for episode links (series pages)
+  // Only extract episode links on actual series episode-list pages (never related-videos sidebar on movies)
   const episodes = [];
-  const epSeen = new Set();
-  const epRe = /<a[^>]+href=["']([^"']*_[0-9a-f]+\.html)["'][^>]*>([\s\S]{1,180}?)<\/a>/gi;
-  let m;
-  while ((m = epRe.exec(html)) !== null) {
-    const epUrl = absolutize(base, m[1]);
-    if (epUrl === fullUrl || epSeen.has(epUrl)) continue;
-    const label = decodeHtml(m[2].replace(/<[^>]+>/g, ' '));
-    if (!label || label.length < 2) continue;
-    if (/epis[oó]dio|dublado|legendado|assistir|parte|cap[ií]tulo|ep\s*\d+/i.test(label)) {
-      epSeen.add(epUrl);
-      episodes.push({ title: label, url: epUrl });
+  const isEpisodeListPage = /lista-de-episodios/i.test(fullUrl);
+  if (isEpisodeListPage) {
+    // Strip common sidebar / related sections so we only capture real episodes from the main body
+    const mainHtml = html.split(/id=["'](?:secondary|sidebar|related)["']|class=["'][^"']*(?:pm-ul-sidelist-videos|related-videos|sidebar)[^"']*["']/i)[0] || html;
+    const epSeen = new Set();
+    const epRe = /<a[^>]+href=["']([^"']*_[0-9a-f]+\.html)["'][^>]*>([\s\S]{1,180}?)<\/a>/gi;
+    let m;
+    while ((m = epRe.exec(mainHtml)) !== null) {
+      const epUrl = absolutize(base, m[1]);
+      if (epUrl === fullUrl || epSeen.has(epUrl) || /lista-de-episodios/i.test(epUrl)) continue;
+      const label = decodeHtml(m[2].replace(/<[^>]+>/g, ' '));
+      if (!label || label.length < 2) continue;
+      if (/epis[oó]dio|assistir|dublado|legendado|ep\s*\d+/i.test(label)) {
+        epSeen.add(epUrl);
+        episodes.push({ title: label, url: epUrl });
+      }
     }
   }
 
@@ -367,8 +372,9 @@ async function extractMediaOrEpisodes(itemUrl) {
   // Follow player iframes (up to 2 hops)
   const iframeRe = /<iframe[^>]+(?:name=["']Player["']|id=["']rcPlayer["'])[^>]*>|<iframe[^>]+(?:src|data-antigo)=["']([^"']+)["'][^>]*>/gi;
   const iframeUrls = [];
-  while ((m = iframeRe.exec(html)) !== null) {
-    const tag = m[0];
+  let im;
+  while ((im = iframeRe.exec(html)) !== null) {
+    const tag = im[0];
     const srcM = tag.match(/(?:data-antigo|src)=["']([^"']+)["']/i);
     if (srcM && srcM[1] && !/chat|disqus|facebook|ads|about:blank/i.test(srcM[1])) {
       iframeUrls.push(absolutize(fullUrl, srcM[1]));
